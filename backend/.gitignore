@@ -1,0 +1,14 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration; keep templates versioned
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
