@@ -6,11 +6,12 @@ import PostItem from './PostItem'
 interface PostListProps {
   posts: Post[]
   filterActive: boolean
+  formResetKey: number
   onDelete: (post: Post) => void
   onCreate: (post: PostDraft) => void
 }
 
-export default function PostList({ posts, filterActive, onDelete, onCreate }: PostListProps) {
+export default function PostList({ posts, filterActive, formResetKey, onDelete, onCreate }: PostListProps) {
   return (
     <div className="table-scroll">
       <table className="posts-table">
@@ -40,7 +41,7 @@ export default function PostList({ posts, filterActive, onDelete, onCreate }: Po
           )}
         </tbody>
         <tfoot>
-          <PostForm onCreate={onCreate} />
+          <PostForm key={formResetKey} onCreate={onCreate} />
         </tfoot>
       </table>
     </div>

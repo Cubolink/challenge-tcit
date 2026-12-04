@@ -142,6 +142,12 @@ input::placeholder, textarea::placeholder {
   box-shadow: inset 0 2px 3px rgb(45 61 71 / 16%);
 }
 
+.button:disabled,
+.icon-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .button svg {
   flex-shrink: 0;
   width: 18px;
@@ -474,6 +480,17 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+.dialog-error {
+  margin: 20px 0 0;
+  padding: 12px;
+  color: var(--danger);
+  background: #f9e9e9;
+  border: 1px solid #dfb7bd;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
 .post-preview {
   display: grid;
   gap: 16px;
@@ -607,4 +624,14 @@ button:focus-visible {
   *, *::before, *::after {
     transition: none !important;
   }
+}
+
+.request-state {
+  padding: 28px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.request-state p {
+  margin: 0 0 16px;
 }

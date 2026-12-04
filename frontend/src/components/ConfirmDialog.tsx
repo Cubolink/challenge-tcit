@@ -5,11 +5,13 @@ import Icon from './Icon'
 interface ConfirmDialogProps {
   action: 'create' | 'delete'
   post: PostDraft
+  isSubmitting: boolean
+  error: string | null
   onConfirm: () => void
   onCancel: () => void
 }
 
-export default function ConfirmDialog({ action, post, onConfirm, onCancel }: ConfirmDialogProps) {
+export default function ConfirmDialog({ action, post, isSubmitting, error, onConfirm, onCancel }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const id = useId()
   const isDelete = action === 'delete'
@@ -34,18 +36,19 @@ export default function ConfirmDialog({ action, post, onConfirm, onCancel }: Con
       className={`confirmation-dialog ${isDelete ? 'dialog-delete' : 'dialog-create'}`}
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
+      aria-busy={isSubmitting}
       onCancel={(event) => {
         event.preventDefault()
-        onCancel()
+        if (!isSubmitting) onCancel()
       }}
       onClick={(event) => {
-        if (event.target !== event.currentTarget) return
+        if (isSubmitting || event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onCancel()
       }}
     >
       <div className="dialog-content">
-        <button type="button" className="icon-button dialog-close" aria-label="Cerrar confirmación" onClick={onCancel}>
+        <button type="button" className="icon-button dialog-close" aria-label="Cerrar confirmación" disabled={isSubmitting} onClick={onCancel}>
           <Icon name="close" />
         </button>
         <div className="dialog-icon"><Icon name={isDelete ? 'trash' : 'plus'} /></div>
@@ -57,12 +60,13 @@ export default function ConfirmDialog({ action, post, onConfirm, onCancel }: Con
           <div><dt>Nombre</dt><dd>{post.name}</dd></div>
           <div><dt>Descripción</dt><dd>{post.description}</dd></div>
         </dl>
+        {error && <p className="dialog-error" role="alert">{error}</p>}
       </div>
       <div className="dialog-footer">
-        <button type="button" className="button button-cancel" onClick={onCancel} autoFocus>Cancelar</button>
-        <button type="button" className={`button ${isDelete ? 'button-danger' : 'button-confirm'}`} onClick={onConfirm}>
+        <button type="button" className="button button-cancel" disabled={isSubmitting} onClick={onCancel} autoFocus>Cancelar</button>
+        <button type="button" className={`button ${isDelete ? 'button-danger' : 'button-confirm'}`} disabled={isSubmitting} onClick={onConfirm}>
           <Icon name={isDelete ? 'trash' : 'plus'} />
-          {isDelete ? 'Eliminar' : 'Crear post'}
+          {isSubmitting ? (isDelete ? 'Eliminando…' : 'Creando…') : (isDelete ? 'Eliminar' : 'Crear post')}
         </button>
       </div>
     </dialog>

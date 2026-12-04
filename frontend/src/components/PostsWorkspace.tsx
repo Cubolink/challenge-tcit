@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { useSelector } from 'react-redux'
-import type { RootState } from '../store'
-import type { Post, PostDraft } from '../features/posts/postsSlice'
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import type { AppDispatch, RootState } from '../store'
+import { createPost, deletePost, fetchPosts, resetMutationState, type Post, type PostDraft } from '../features/posts/postsSlice'
 import ConfirmDialog from './ConfirmDialog'
 import PostFilter from './PostFilter'
 import PostList from './PostList'
@@ -11,22 +11,48 @@ type Confirmation =
   | { action: 'delete'; post: Post }
 
 export default function PostsWorkspace() {
-  const posts = useSelector((state: RootState) => state.posts.items)
+  const dispatch = useDispatch<AppDispatch>()
+  const { items: posts, status, error, mutationStatus, mutationError } = useSelector((state: RootState) => state.posts)
+  const isSubmitting = mutationStatus === 'pending'
+
+  useEffect(() => {
+    if (status === 'idle') {
+      void dispatch(fetchPosts())
+    }
+  }, [dispatch, status])
+
   const [search, setSearch] = useState('')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
+  const [formResetKey, setFormResetKey] = useState(0)
   const filteredPosts = posts.filter((post) => post.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
 
-  function handleConfirm() {
-    if (!confirmation) return
+  function openConfirmation(nextConfirmation: Confirmation) {
+    if (isSubmitting) return
+    dispatch(resetMutationState())
+    setConfirmation(nextConfirmation)
+  }
 
-    // Replace these placeholders with API actions during the integration step.
-    if (confirmation.action === 'create') {
-      console.info('[posts:create]', confirmation.post)
-    } else {
-      console.info('[posts:delete]', { id: confirmation.post.id })
-    }
-
+  function closeConfirmation() {
+    if (isSubmitting) return
     setConfirmation(null)
+    dispatch(resetMutationState())
+  }
+
+  async function handleConfirm() {
+    if (!confirmation || isSubmitting) return
+
+    try {
+      if (confirmation.action === 'create') {
+        await dispatch(createPost(confirmation.post)).unwrap()
+        setFormResetKey((key) => key + 1)
+      } else {
+        await dispatch(deletePost(confirmation.post.id)).unwrap()
+      }
+
+      setConfirmation(null)
+    } catch {
+      // The rejected action stores the error; keep the dialog and draft for retry.
+    }
   }
 
   return (
@@ -40,15 +66,40 @@ export default function PostsWorkspace() {
             {' '}{posts.length === 1 ? 'post' : 'posts'}
           </span>
         </div>
-        <PostList
-          posts={filteredPosts}
-          filterActive={search.length > 0}
-          onDelete={(post) => setConfirmation({ action: 'delete', post })}
-          onCreate={(post) => setConfirmation({ action: 'create', post })}
-        />
+        {status === 'succeeded' ? (
+          <PostList
+            posts={filteredPosts}
+            filterActive={search.length > 0}
+            formResetKey={formResetKey}
+            onDelete={(post) => openConfirmation({ action: 'delete', post })}
+            onCreate={(post) => openConfirmation({ action: 'create', post })}
+          />
+        ) : status === 'failed' ? (
+          <div className="request-state" role="alert">
+            <p>{error}</p>
+            <button
+              type="button"
+              className="button button-search"
+              onClick={() => void dispatch(fetchPosts())}
+            >
+              Reintentar
+            </button>
+          </div>
+        ) : (
+          <div className="request-state" role="status">
+            Cargando publicaciones…
+          </div>
+        )}
       </section>
       {confirmation && (
-        <ConfirmDialog action={confirmation.action} post={confirmation.post} onConfirm={handleConfirm} onCancel={() => setConfirmation(null)} />
+        <ConfirmDialog
+          action={confirmation.action}
+          post={confirmation.post}
+          isSubmitting={isSubmitting}
+          error={mutationError}
+          onConfirm={handleConfirm}
+          onCancel={closeConfirmation}
+        />
       )}
     </>
   )
