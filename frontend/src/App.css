@@ -10,6 +10,8 @@
   align-items: center;
   gap: 18px;
   margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
 }
 
 .heading-icon {
@@ -18,9 +20,10 @@
   flex: 0 0 54px;
   height: 54px;
   color: var(--accent);
-  background: #e9effc;
-  border: 1px solid #dce6fa;
-  border-radius: 16px;
+  background: linear-gradient(#fffefa, #e3ebee);
+  border: 1px solid var(--inset-border);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgb(45 61 71 / 5%);
 }
 
 .heading-icon svg {
@@ -32,7 +35,8 @@
   margin: 0;
   font-size: clamp(2rem, 4vw, 2.5rem);
   line-height: 1.15;
-  letter-spacing: -0.045em;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .page-header p {
@@ -44,15 +48,16 @@
 .posts-card {
   min-width: 0;
   overflow: hidden;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 6px 28px rgb(30 49 79 / 4%);
+  background: var(--surface);
+  border: 1px solid var(--inset-border);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgb(45 61 71 / 5%), 0 8px 24px rgb(45 61 71 / 4%);
 }
 
 .post-filter {
   padding: 28px;
-  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: inset 0 1px 0 #fff;
 }
 
 .post-filter > label {
@@ -74,10 +79,11 @@
   gap: 10px;
   min-width: 0;
   padding: 0 14px;
-  color: #8b96a7;
+  color: var(--muted);
   background: #fff;
-  border: 1px solid #d8dfeb;
-  border-radius: 8px;
+  border: 1px solid var(--inset-border);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 3px rgb(45 61 71 / 5%);
   transition: border-color 150ms, box-shadow 150ms;
 }
 
@@ -104,13 +110,13 @@
 }
 
 .search-input:focus-within, .field-input:focus {
-  border-color: #779be7;
+  border-color: var(--accent);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(63 111 214 / 11%);
+  box-shadow: 0 0 0 3px rgb(59 100 126 / 15%);
 }
 
 input::placeholder, textarea::placeholder {
-  color: #8994a6;
+  color: #6e7c85;
   opacity: 1;
 }
 
@@ -122,13 +128,18 @@ input::placeholder, textarea::placeholder {
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.875rem;
   font-weight: 650;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 2px 0 rgb(45 61 71 / 10%);
   transition: background 150ms, border-color 150ms, box-shadow 150ms;
+}
+
+.button:active {
+  box-shadow: inset 0 2px 3px rgb(45 61 71 / 16%);
 }
 
 .button svg {
@@ -140,11 +151,13 @@ input::placeholder, textarea::placeholder {
 .button-search {
   min-width: 120px;
   color: white;
-  background: var(--accent);
+  background: linear-gradient(#527a92, var(--accent));
+  border-color: #31566d;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 15%);
 }
 
 .button-search:hover {
-  background: #2d56b0;
+  background: #31566d;
 }
 
 .icon-button {
@@ -156,13 +169,13 @@ input::placeholder, textarea::placeholder {
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
   transition: background 150ms, color 150ms;
 }
 
 .icon-button:hover {
-  background: #eff2f7;
+  background: #e6edef;
 }
 
 .clear-search {
@@ -177,7 +190,7 @@ input::placeholder, textarea::placeholder {
 }
 
 button:focus-visible {
-  outline: 3px solid rgb(63 111 214 / 40%);
+  outline: 3px solid rgb(59 100 126 / 45%);
   outline-offset: 3px;
 }
 
@@ -186,22 +199,31 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 24px 28px 20px;
+  padding: 18px 28px;
+  color: #fffefa;
+  background: linear-gradient(#527389, #3b5e75);
+  border-top: 1px solid #36596f;
+  border-bottom: 1px solid #2f5065;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
 }
 
 .table-heading h2 {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 650;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 .record-count {
   padding: 4px 10px;
-  color: #64748b;
-  background: #f0f3f8;
-  border-radius: 20px;
+  color: #fffefa;
+  background: rgb(18 42 57 / 24%);
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 3px;
   font-size: 0.75rem;
-  font-weight: 550;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -227,9 +249,8 @@ button:focus-visible {
 
 .posts-table th {
   padding: 13px 28px;
-  color: #6b788d;
-  background: #f8fafc;
-  border-top: 1px solid var(--border);
+  color: #465f6e;
+  background: linear-gradient(#eaf0f2, #e0e8ec);
   border-bottom: 1px solid var(--border);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -248,17 +269,27 @@ button:focus-visible {
   transition: background 150ms;
 }
 
+.posts-table th + th,
+.posts-table td + td {
+  border-left: 1px solid var(--border);
+}
+
+.post-item:nth-child(even) {
+  background: #f2f5f5;
+}
+
 .post-item:hover {
-  background: #fcfdff;
+  background: #eaf0f2;
 }
 
 .post-name {
-  color: #26344b;
+  color: var(--accent);
   font-weight: 600;
+  background: rgb(59 100 126 / 3%);
 }
 
 .post-description {
-  color: #66748a;
+  color: #566974;
   white-space: pre-wrap;
 }
 
@@ -274,18 +305,18 @@ button:focus-visible {
 }
 
 .delete-button:hover {
-  color: #bb333c;
-  background: #fff0f1;
+  color: #8f2f3b;
+  background: #f9e9e9;
 }
 
 .create-row {
-  background: #f8faff;
+  background: #eaf0f2;
 }
 
 .posts-table .create-row td {
   padding-top: 22px;
   padding-bottom: 22px;
-  border-top: 2px solid #e7edf8;
+  border-top: 2px solid var(--inset-border);
   border-bottom: 0;
 }
 
@@ -305,8 +336,9 @@ button:focus-visible {
   padding: 11px 12px;
   color: var(--text);
   background: #fff;
-  border: 1px solid #d8dfeb;
-  border-radius: 8px;
+  border: 1px solid var(--inset-border);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 3px rgb(45 61 71 / 5%);
   font-size: 0.8125rem;
   line-height: 1.5;
   transition: border-color 150ms, box-shadow 150ms;
@@ -323,24 +355,24 @@ button:focus-visible {
 
 .field-error {
   margin: 7px 0 0;
-  color: #bc3541;
+  color: var(--danger);
   font-size: 0.75rem;
   line-height: 1.5;
 }
 
 .button-create {
-  color: #277147;
-  background: #edf8f0;
-  border-color: #cce7d4;
+  color: #355d43;
+  background: linear-gradient(#f3f7ee, #e0e9d9);
+  border-color: #a8bba0;
 }
 
 .button-create svg {
-  color: #188349;
+  color: #42694b;
 }
 
 .button-create:hover {
-  background: #e0f2e5;
-  border-color: #a9d3b6;
+  background: #d8e4d0;
+  border-color: #8fa584;
 }
 
 .posts-table .empty-state {
@@ -354,14 +386,15 @@ button:focus-visible {
   width: 42px;
   height: 42px;
   margin-bottom: 10px;
-  color: #8b9cb4;
-  background: #f1f5fb;
-  border-radius: 12px;
+  color: var(--accent);
+  background: #eaf0f2;
+  border: 1px solid var(--border);
+  border-radius: 4px;
 }
 
 .empty-state p {
   margin: 0 0 5px;
-  color: #40516b;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -377,14 +410,15 @@ button:focus-visible {
   padding: 0;
   overflow: auto;
   color: var(--text);
-  background: #fff;
-  border: 1px solid #e3e8f0;
-  border-radius: 18px;
-  box-shadow: 0 24px 80px rgb(24 39 65 / 18%);
+  background: var(--surface);
+  border: 1px solid var(--inset-border);
+  border-top: 4px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 rgb(45 61 71 / 12%), 0 24px 80px rgb(24 39 65 / 18%);
 }
 
 .confirmation-dialog::backdrop {
-  background: rgb(23 37 59 / 20%);
+  background: rgb(29 45 55 / 30%);
 }
 
 .dialog-content {
@@ -406,7 +440,8 @@ button:focus-visible {
   width: 46px;
   height: 46px;
   margin-bottom: 20px;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
 }
 
 .dialog-icon svg {
@@ -415,18 +450,19 @@ button:focus-visible {
 }
 
 .dialog-create .dialog-icon {
-  color: #24814a;
-  background: #eaf6ee;
+  color: #42694b;
+  background: #edf3e8;
 }
 
 .dialog-delete .dialog-icon {
   color: var(--danger);
-  background: #fff0f1;
+  background: #f9e9e9;
 }
 
 .confirmation-dialog h2 {
   margin: 0 0 10px;
   font-size: 1.375rem;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
   line-height: 1.3;
   letter-spacing: -0.025em;
 }
@@ -443,14 +479,14 @@ button:focus-visible {
   gap: 16px;
   margin: 22px 0 0;
   padding: 18px;
-  background: #f7f9fc;
-  border: 1px solid #edf0f5;
-  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
 }
 
 .post-preview dt {
   margin-bottom: 5px;
-  color: #7a879a;
+  color: var(--muted);
   font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.05em;
@@ -461,7 +497,7 @@ button:focus-visible {
   max-height: 160px;
   margin: 0;
   overflow: auto;
-  color: #35445b;
+  color: var(--text);
   font-size: 0.875rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -474,35 +510,37 @@ button:focus-visible {
   gap: 10px;
   padding: 18px 28px;
   border-top: 1px solid var(--border);
-  background: #fcfdff;
+  background: #eaf0f2;
 }
 
 .button-cancel {
-  color: #546279;
-  background: #fff;
-  border-color: #dce2ec;
+  color: #465f6e;
+  background: linear-gradient(#fffefa, #e9edeb);
+  border-color: var(--inset-border);
 }
 
 .button-cancel:hover {
-  background: #f3f5f9;
+  background: #e3e9e8;
 }
 
 .button-confirm {
   color: #fff;
-  background: #27814b;
+  background: linear-gradient(#5b7e60, #42694b);
+  border-color: #35593d;
 }
 
 .button-confirm:hover {
-  background: #1d6c3c;
+  background: #35593d;
 }
 
 .button-danger {
   color: #fff;
-  background: #d44650;
+  background: linear-gradient(#be6068, var(--danger));
+  border-color: #953744;
 }
 
 .button-danger:hover {
-  background: #be3540;
+  background: #953744;
 }
 
 .sr-only {
@@ -525,13 +563,13 @@ button:focus-visible {
   .heading-icon {
     flex-basis: 46px;
     height: 46px;
-    border-radius: 13px;
+    border-radius: 5px;
   }
   .page-header p {
     font-size: 0.8125rem;
   }
   .posts-card {
-    border-radius: 12px;
+    border-radius: 5px;
   }
   .post-filter {
     padding: 20px 16px;
@@ -548,7 +586,7 @@ button:focus-visible {
     padding-inline: 12px;
   }
   .table-heading {
-    padding: 20px 16px 16px;
+    padding: 16px;
   }
   .posts-table {
     min-width: 600px;
