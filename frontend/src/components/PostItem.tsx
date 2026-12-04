@@ -1,4 +1,4 @@
-import type { Post } from '../features/posts/postsSlice'
+import type { Post } from '../features/posts/postsTypes'
 import Icon from './Icon'
 
 interface PostItemProps {

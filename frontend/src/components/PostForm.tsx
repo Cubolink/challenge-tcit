@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import type { PostDraft } from '../features/posts/postsSlice'
+import type { PostDraft } from '../features/posts/postsTypes'
 import Icon from './Icon'
 
 interface PostFormProps {

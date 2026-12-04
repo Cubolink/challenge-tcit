@@ -1,5 +1,5 @@
 import { requestJson } from '../../lib/http'
-import type { Post, PostDraft } from './postsSlice'
+import type { Post, PostDraft } from './postsTypes'
 
 export function getPosts(): Promise<Post[]> {
     return requestJson<Post[]>('/posts');

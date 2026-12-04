@@ -1,4 +1,4 @@
-import type { Post, PostDraft } from '../features/posts/postsSlice'
+import type { Post, PostDraft } from '../features/posts/postsTypes'
 import Icon from './Icon'
 import PostForm from './PostForm'
 import PostItem from './PostItem'

@@ -1,14 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../../store";
 import * as postsApi from './postsApi'
-
-export interface Post {
-    id: number
-    name: string
-    description: string
-}
-
-export type PostDraft = Pick<Post, 'name' | 'description'>
+import type { Post, PostDraft } from './postsTypes'
 
 interface PostsState {
     items: Post[]

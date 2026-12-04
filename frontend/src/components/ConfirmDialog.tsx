@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import type { PostDraft } from '../features/posts/postsSlice'
+import type { PostDraft } from '../features/posts/postsTypes'
 import Icon from './Icon'
 
 interface ConfirmDialogProps {
