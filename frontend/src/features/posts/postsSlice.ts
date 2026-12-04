@@ -7,6 +7,8 @@ export interface Post {
     description: string
 }
 
+export type PostDraft = Pick<Post, 'name' | 'description'>
+
 interface PostsState {
     items: Post[]
 }

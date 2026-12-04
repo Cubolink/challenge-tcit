@@ -1,23 +1,48 @@
-import { useSelector } from "react-redux";
-import type { RootState } from "../store";
-import PostItem from "./PostItem";
+import type { Post, PostDraft } from '../features/posts/postsSlice'
+import Icon from './Icon'
+import PostForm from './PostForm'
+import PostItem from './PostItem'
 
-export default function PostList() {
-    const posts = useSelector(
-        (state: RootState) => state.posts.items
-    )
+interface PostListProps {
+  posts: Post[]
+  filterActive: boolean
+  onDelete: (post: Post) => void
+  onCreate: (post: PostDraft) => void
+}
 
-    if (posts.length === 0) {
-        return <p>No posts yet.</p>
-    }
-
-    return (
-        <ul className="post-list"> {
-            posts.map((post) => (
-                <li key={post.id}>
-                    <PostItem post={post} />
-                </li>
-            ))
-        } </ul>
-    )
+export default function PostList({ posts, filterActive, onDelete, onCreate }: PostListProps) {
+  return (
+    <div className="table-scroll">
+      <table className="posts-table">
+        <caption className="sr-only">Publicaciones. La última fila permite crear un nuevo post.</caption>
+        <colgroup>
+          <col className="name-column" />
+          <col />
+          <col className="action-column" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Descripción</th>
+            <th scope="col"><span className="sr-only">Opciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {posts.map((post) => <PostItem key={post.id} post={post} onDelete={onDelete} />)}
+          {posts.length === 0 && (
+            <tr>
+              <td className="empty-state" colSpan={3}>
+                <span className="empty-icon"><Icon name={filterActive ? 'search' : 'document'} /></span>
+                <p>{filterActive ? 'No encontramos publicaciones' : 'Todavía no hay publicaciones'}</p>
+                <span>{filterActive ? 'Prueba con otro nombre o limpia la búsqueda.' : 'Crea la primera en la fila de abajo.'}</span>
+              </td>
+            </tr>
+          )}
+        </tbody>
+        <tfoot>
+          <PostForm onCreate={onCreate} />
+        </tfoot>
+      </table>
+    </div>
+  )
 }

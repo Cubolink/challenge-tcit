@@ -1,8 +1,16 @@
 :root {
+  --text: #25334a;
+  --muted: #738097;
+  --border: #e6ebf3;
+  --accent: #3f6fd6;
+  --danger: #d44650;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color: #1f2937;
-  background: #f3f4f6;
+  color: var(--text);
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 *,
