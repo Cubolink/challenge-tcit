@@ -14,6 +14,15 @@ export async function getPosts(): Promise<Post[]> {
     return result.rows;
 }
 
+export async function getPostById(id: number): Promise<Post | null> {
+    const result = await pool.query<Post>(
+        "SELECT id, name, description FROM posts WHERE id = $1",
+        [id]
+    );
+
+    return result.rows[0] ?? null;
+}
+
 export async function createPost(
     name: string,
     description: string

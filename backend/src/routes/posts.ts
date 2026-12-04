@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createPost, deletePost, getPosts } from "../repositories/ports.js";
+import { createPost, deletePost, getPostById, getPosts } from "../repositories/ports.js";
 
 export const postsRouter = Router();
 
@@ -16,6 +16,38 @@ postsRouter.get("/", async (_req, res) => {
         });
     }
 })
+
+postsRouter.get("/:id", async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (
+        !Number.isInteger(id) ||
+        id < 1 ||
+        id > 2147483647
+    ) {
+        res.status(400).json({
+            error: "id must be a positive PostgreSQL integer",
+        });
+        return;
+    }
+
+    try {
+        const post = await getPostById(id);
+
+        if (!post) {
+            res.status(404).json({ error: "Post not found" });
+            return;
+        }
+
+        res.json(post);
+    } catch (error) {
+        console.error("Failed to retrieve post:", error);
+
+        res.status(500).json({
+            error: "Unable to retrieve post",
+        });
+    }
+});
 
 postsRouter.post("/", async (req, res) => {
     const body: unknown = req.body;
